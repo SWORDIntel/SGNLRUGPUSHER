@@ -1,0 +1,11 @@
+# Signal CLI Auto-Poster Requirements
+# Install with: pip install -r requirements.txt
+
+# YAML configuration parsing
+PyYAML>=6.0
+
+# Windows terminal colors (optional, enhances console output)
+colorama>=0.4.6
+
+# Note: Signal CLI itself is not a Python package and must be installed separately
+# Download from: https://github.com/AsamK/signal-cli/releases

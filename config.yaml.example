@@ -1,0 +1,133 @@
+# Signal CLI Auto-Poster Configuration
+# Copy this file to config.yaml and modify the values for your setup
+
+# Signal CLI Configuration
+signal:
+  # Path to Signal CLI executable (leave empty for auto-detection)
+  # Common Windows locations:
+  # - %LOCALAPPDATA%\signal-cli\signal-cli.exe
+  # - C:\Program Files\signal-cli\signal-cli.exe
+  # - Current directory: signal-cli.exe
+  cli_path: ""
+
+  # Your Signal phone number (required)
+  # Format: +[country code][number] (e.g., +1234567890)
+  # This must match the number registered with Signal CLI
+  phone_number: "+1234567890"
+
+# Channel/Target Configuration
+channel:
+  # Signal group/channel ID (required)
+  # To find your group ID:
+  # 1. Run: signal-cli -u +1234567890 listGroups
+  # 2. Look for your target group in the output
+  # 3. Copy the group ID (usually starts with "group.")
+  #
+  # Example output from listGroups:
+  # Group +group.abc123...: "My Group Name"
+  #
+  # Use the part after the space and colon, without quotes
+  id: "group.abc123def456ghi789"
+
+# Message Configuration
+message:
+  # The message text to post (required)
+  # Supports basic text, can include line breaks with |
+  text: "Automated message from Signal Auto-Poster"
+
+# Posting Schedule Configuration
+schedule:
+  # How often to post the message, in minutes (required)
+  # Examples:
+  # 30 = every 30 minutes
+  # 60 = every hour
+  # 1440 = once per day
+  interval_minutes: 60
+
+# Logging Configuration
+logging:
+  # Enable/disable file logging
+  enabled: true
+
+  # Logging level: DEBUG, INFO, WARNING, ERROR
+  # DEBUG: Very verbose, shows all operations
+  # INFO: Normal operation logs (recommended)
+  # WARNING: Only warnings and errors
+  # ERROR: Only errors
+  level: "INFO"
+
+  # Log file path (relative to script directory)
+  # Will be created if it doesn't exist
+  # Will be rotated automatically if it gets too large
+  file: "signal_poster.log"
+
+# =============================================================================
+# SETUP INSTRUCTIONS
+# =============================================================================
+
+# 1. Install Signal CLI:
+#    - Download from: https://github.com/AsamK/signal-cli/releases
+#    - Extract to a folder (e.g., C:\Program Files\signal-cli\)
+#    - Optionally add to PATH, or specify full path in cli_path above
+
+# 2. Register with Signal:
+#    signal-cli -u +1234567890 register
+#    (Replace +1234567890 with your actual phone number)
+
+# 3. Verify registration:
+#    signal-cli -u +1234567890 verify <6-digit-code>
+#    (Get the code from the SMS you receive)
+
+# 4. Optional: Link with Signal Desktop for better experience:
+#    signal-cli -u +1234567890 link
+#    (Scan the QR code with Signal Desktop)
+
+# 5. Find your group ID:
+#    signal-cli -u +1234567890 listGroups
+#    Look for your target group and copy its ID
+
+# 6. Test configuration:
+#    python setup_helper.py --phone +1234567890 --test-group group.abc123...
+
+# 7. Run the auto-poster:
+#    python signal_auto_poster.py
+
+# =============================================================================
+# ADVANCED CONFIGURATION
+# =============================================================================
+
+# For multiple channels (future enhancement), you could use:
+# channels:
+#   - id: "group.abc123..."
+#     message: "Message for channel 1"
+#     interval_minutes: 30
+#   - id: "group.def456..."
+#     message: "Message for channel 2"
+#     interval_minutes: 60
+
+# For message templates (future enhancement):
+# message:
+#   template: "Status update at {timestamp}: {message}"
+#   variables:
+#     message: "System is running normally"
+
+# =============================================================================
+# TROUBLESHOOTING
+# =============================================================================
+
+# If you get "Signal CLI not found":
+# - Check cli_path in this config
+# - Add signal-cli to your PATH
+# - Place signal-cli.exe in the same directory as this script
+
+# If you get "not authenticated":
+# - Run: signal-cli -u +1234567890 register
+# - Then: signal-cli -u +1234567890 verify <code>
+
+# If messages fail to send:
+# - Verify the group ID is correct
+# - Check that you have permission to post in the group
+# - Test manually: signal-cli -u +1234567890 send -g <group_id> "test"
+
+# For verbose logging, run:
+# python signal_auto_poster.py --verbose
